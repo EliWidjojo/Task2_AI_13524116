@@ -288,3 +288,52 @@ def generateNeighborStateHC(state, mode):
         neighbor = swapPackageBetweenTrucks(neighbor, mode)
 
     return neighbor
+
+def generateNeighborStateSA(state, mode):
+    chance = random.random()
+    neighbor = deepCopyState(state)
+
+    if chance <= 0.25:
+        neighbor = reverseRoute(neighbor, mode)
+
+    elif chance <= 0.45:
+        neighbor =  swapRoute(neighbor, mode)
+
+    elif chance <= 0.75:
+        neighbor = movePackageBetweenTrucks(neighbor, mode)
+
+    elif chance <= 0.8:
+        neighbor = movePackageFromWarehouse(neighbor)
+
+    elif chance <= 0.9:
+        neighbor = movePackageToWarehouse(neighbor, mode)
+
+    else:
+        neighbor = swapPackageBetweenTrucks(neighbor, mode)
+
+    return neighbor
+
+
+def generateNeighborStateGA(state, mode):
+    chance = random.random()
+    neighbor = deepCopyState(state)
+
+    if chance <= 0.2:
+        neighbor = reverseRoute(neighbor, mode)
+
+    elif chance <= 0.4:
+        neighbor =  swapRoute(neighbor, mode)
+
+    elif chance <= 0.7:
+        neighbor = movePackageBetweenTrucks(neighbor, mode)
+
+    elif chance <= 0.85:
+        neighbor = movePackageFromWarehouse(neighbor)
+
+    elif chance <= 0.95:
+        neighbor = movePackageToWarehouse(neighbor, mode)
+
+    else:
+        neighbor = swapPackageBetweenTrucks(neighbor, mode)
+
+    return neighbor

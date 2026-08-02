@@ -1,5 +1,7 @@
 from states import *
 from hillClimbing import *
+from simulatedAnnealing import *
+from geneticAlgorithm import *
 import os
 def clearScreen():
     os.system("cls" if os.name == "nt" else "clear")
@@ -18,9 +20,9 @@ while loop:
     print("3. Genetic Algorithm")
     print("4. Exit")
     menu = int(input("> "))
+    clearScreen()
     
     if menu == 1:
-        clearScreen()
         print("Which Hill Climbing?")
         print("1. Steepest - Ascent")
         print("2. Sideways Move")
@@ -61,11 +63,44 @@ while loop:
         printAnswer(state, cost, i)
         input("Enter to clear result")
 
-    elif menu == 2: #BELUM
-        print("SA")
+    elif menu == 2: 
+        print("Which mode?")
+        print("1. Distance")
+        print("2. Time")
+        menuMode = int(input("> "))
+        if menuMode != 1 and menuMode != 2:
+            print("ERROR: Please check again!")
+            input()
+            continue
+        clearScreen()
 
-    elif menu == 3: #BELUM
-        print("GA")
+        if menuMode == 1:
+            state, cost, i = simulatedAnnealing("distance")
+        else:
+            state, cost, i = simulatedAnnealing("time")
+        printAnswer(state, cost, i)
+        input("Enter to clear result")
+               
+
+    elif menu == 3: 
+        print("Which mode?")
+        print("1. Distance")
+        print("2. Time")
+        menuMode = int(input("> "))
+        if menuMode != 1 and menuMode != 2:
+            print("ERROR: Please check again!")
+            input()
+            continue
+        clearScreen()
+
+        if menuMode == 1:
+            state, cost = geneticAlgorithm("distance")
+        else:
+            state, cost = geneticAlgorithm("time")
+
+        print(state)
+        print("Cost: ", cost)
+        input("Enter to clear result")
 
     elif menu == 4:
         loop = False
