@@ -1,5 +1,3 @@
-import sys
-sys.path.append("../../src/local_search")
 from states import *
 from objectiveFunction import *
 from display import *
