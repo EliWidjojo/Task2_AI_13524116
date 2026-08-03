@@ -3,15 +3,18 @@ from hillClimbing import *
 from simulatedAnnealing import *
 from geneticAlgorithm import *
 from createPackages import *
+from display import *
 import os
 def clearScreen():
     os.system("cls" if os.name == "nt" else "clear")
 
-def printAnswer(state, cost, i):
-    print(state)
-    print("Cost: ", cost)
-    print("Iterations:", i)
-
+def graph(costHistory):
+    print("Enter 'graph' to see Graph!")
+    menuGraph = input("> ")
+    if menuGraph == "graph":
+        makeGraph(costHistory)
+        print()
+        
 loop = True
 while loop:
     clearScreen()
@@ -61,8 +64,10 @@ while loop:
         mode = modes[menuMode]
         algorithm = hillAlgorithms[menuHill]
 
-        state, cost, i = algorithm(mode)
-        printAnswer(state, cost, i)
+        state, cost, i, costHistory = algorithm(mode)
+        displayAfterAlgorithm(state, cost, i)
+
+        graph(costHistory)
         input("Enter to clear result!")
 
     elif menu == 2: 
@@ -77,10 +82,12 @@ while loop:
         clearScreen()
 
         if menuMode == 1:
-            state, cost, i = simulatedAnnealing("distance")
+            state, cost, i, costHistory = simulatedAnnealing("distance")
         else:
-            state, cost, i = simulatedAnnealing("time")
-        printAnswer(state, cost, i)
+            state, cost, i, costHistory = simulatedAnnealing("time")
+        displayAfterAlgorithm(state, cost, i)
+
+        graph(costHistory)
         input("Enter to clear result!")
                
 
@@ -96,16 +103,20 @@ while loop:
         clearScreen()
 
         if menuMode == 1:
-            state, cost = geneticAlgorithm("distance")
+            state, cost, costHistory = geneticAlgorithm("distance")
         else:
-            state, cost = geneticAlgorithm("time")
+            state, cost, costHistory = geneticAlgorithm("time")
 
-        print(state)
-        print("Cost: ", cost)
+        print("=== FINAL STATE ===")
+        displayState(state)
+        print("Cost :", cost)
+        graph(costHistory)
         input("Enter to clear result!")
 
     elif menu == 4:
-        createPackages()
+        print("How many packages in the warehouse?")
+        k = int(input("> "))
+        createPackages(k)
         input("Enter to clear result!")
 
     elif menu == 5:

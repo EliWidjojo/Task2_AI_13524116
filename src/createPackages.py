@@ -1,7 +1,7 @@
 import json
 import random
 
-def createPackages():
+def createPackages(k):
     with open('data/stores.json', 'r') as file:
         stores = json.load(file)
 
@@ -12,7 +12,7 @@ def createPackages():
         storeNames[store["id"]] = store["location"]
 
 
-    for i in range(100):
+    for i in range(k):
         packages.append({
             "id": i,
             "destinationID": random.choice(list(storeNames.keys())[1:]),

@@ -1,5 +1,6 @@
 from states import *
 from objectiveFunction import *
+from display import *
 import math
 import random
 
@@ -9,6 +10,8 @@ def simulatedAnnealing(mode):
 
     currentState = generateRandomState()
     currentCost = calculateCost(currentState, mode)
+    costHistory = [currentCost]
+    displayBeforeAlgorithm(currentState, currentCost)
 
     bestState = deepCopyState(currentState)
     bestCost = currentCost
@@ -32,10 +35,13 @@ def simulatedAnnealing(mode):
         if currentCost < bestCost:
             bestState = deepCopyState(currentState)
             bestCost = currentCost
+            costHistory.append(bestCost)
+            displayDuringAlgorithm(bestCost, i)
 
         t = t*cooling
 
         if t < 0.01:
             break
 
-    return bestState, bestCost, i           
+    print()
+    return bestState, bestCost, i, costHistory           

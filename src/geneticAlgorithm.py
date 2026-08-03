@@ -30,9 +30,16 @@ def mutate(state, mode):
 
 def geneticAlgorithm(mode):
     population = []
+    costHistory = []
 
     for i in range(100):
         population.append(generateRandomState())
+
+    print("=== INITIAL STATE ===")
+    best = min(population, key=lambda x: calculateCost(x, mode))
+    bestCost = calculateCost(best, mode)
+    print("Best Cost       :", bestCost)
+    print()
 
     for generation in range(100):
         newPopulation = []
@@ -47,8 +54,16 @@ def geneticAlgorithm(mode):
             newPopulation.append(child)
 
         population = newPopulation
+        best = min(population, key=lambda x: calculateCost(x, mode))
+        bestCost = calculateCost(best, mode)
+
+        costHistory.append(bestCost)
+
+        print("Generation:", generation+1, "| Cost:", bestCost)
+        print()
 
     best = min(population, key = lambda x : calculateCost(x, mode))
     bestCost = calculateCost(best, mode)
+    
 
-    return best, bestCost
+    return best, bestCost, costHistory
