@@ -1,4 +1,5 @@
 from readFile import *
+from objectiveFunction import *
 
 import matplotlib.pyplot as plt
 
@@ -42,6 +43,8 @@ def displayAfterAlgorithm(state, cost, iteration):
     displayState(state)
     print("Cost            :", cost)
     print("Total iteration :", iteration+1)
+    print("Total distance  :", calculateTotalDistance(state), "km")
+    print("Total time      :", calculateTotalTime(state), "minutes")
     print()
 
 
