@@ -100,14 +100,14 @@ def stochasticHillClimbing(mode):
     displayBeforeAlgorithm(currentState, currentCost)
 
     for i in range(100):
-        improving = []
+        neighbors = []
         for j in range(50):
             neighbor = generateNeighborStateHC(currentState, mode)
             cost = calculateCost(neighbor, mode)
 
-            if cost < currentCost:
-                improving.append((neighbor, cost))
+            neighbors.append((neighbor, cost))
 
+        improving = [n for n in neighbors if n[1] < currentCost]
         if not improving:
             break
 

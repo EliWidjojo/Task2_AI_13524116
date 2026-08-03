@@ -112,7 +112,9 @@ while loop:
 
         print("=== FINAL STATE ===")
         displayState(state)
-        print("Cost :", cost)
+        print("Cost            :", cost)
+        print("Total distance  :", calculateTotalDistance(state), "km")
+        print("Total time      :", calculateTotalTime(state), "minutes")
         graph(costHistory)
         input("Enter to clear result!")
 
