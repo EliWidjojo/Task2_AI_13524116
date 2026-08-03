@@ -2,6 +2,7 @@ from states import *
 from hillClimbing import *
 from simulatedAnnealing import *
 from geneticAlgorithm import *
+from createPackages import *
 import os
 def clearScreen():
     os.system("cls" if os.name == "nt" else "clear")
@@ -18,7 +19,8 @@ while loop:
     print("1. Hill Climbing")
     print("2. Simulated Annealing")
     print("3. Genetic Algorithm")
-    print("4. Exit")
+    print("4. Randomize packages")
+    print("5. Exit")
     menu = int(input("> "))
     clearScreen()
     
@@ -61,7 +63,7 @@ while loop:
 
         state, cost, i = algorithm(mode)
         printAnswer(state, cost, i)
-        input("Enter to clear result")
+        input("Enter to clear result!")
 
     elif menu == 2: 
         print("Which mode?")
@@ -79,7 +81,7 @@ while loop:
         else:
             state, cost, i = simulatedAnnealing("time")
         printAnswer(state, cost, i)
-        input("Enter to clear result")
+        input("Enter to clear result!")
                
 
     elif menu == 3: 
@@ -100,9 +102,13 @@ while loop:
 
         print(state)
         print("Cost: ", cost)
-        input("Enter to clear result")
+        input("Enter to clear result!")
 
     elif menu == 4:
+        createPackages()
+        input("Enter to clear result!")
+
+    elif menu == 5:
         loop = False
     
     else:
