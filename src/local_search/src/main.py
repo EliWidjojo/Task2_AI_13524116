@@ -1,3 +1,6 @@
+import sys
+sys.path.append("../../src/local_search")
+
 from states import *
 from hillClimbing import *
 from simulatedAnnealing import *
@@ -117,7 +120,7 @@ while loop:
         print("How many packages in the warehouse?")
         k = int(input("> "))
         createPackages(k)
-        input("Enter to clear result!")
+        loop = False
 
     elif menu == 5:
         loop = False

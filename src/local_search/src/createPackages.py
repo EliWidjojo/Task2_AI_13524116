@@ -1,8 +1,13 @@
 import json
 import random
+import os
+import importlib
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(BASE_DIR, "data")
 
 def createPackages(k):
-    with open('data/stores.json', 'r') as file:
+    with open(os.path.join(DATA_DIR, "stores.json"), 'r') as file:
         stores = json.load(file)
 
     packages = []
@@ -19,7 +24,9 @@ def createPackages(k):
             "weight": random.randint(5, 100),
         })
 
-    with open("data/packages.json", "w") as f:
+    with open(os.path.join(DATA_DIR, "packages.json"), 'w') as f:
         json.dump(packages, f, indent=4)
 
     print("Created Packages!")
+    print("Please restart the program to load the new data.")
+    

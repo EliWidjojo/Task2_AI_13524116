@@ -1,3 +1,5 @@
+import sys
+sys.path.append("../../src/local_search")
 from readFile import *
 
 storeNames = {}

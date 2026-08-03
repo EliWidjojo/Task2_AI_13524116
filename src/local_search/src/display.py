@@ -1,4 +1,7 @@
+import sys
+sys.path.append("../../src/local_search")
 from readFile import *
+
 import matplotlib.pyplot as plt
 
 def makeGraph(costHistory):
