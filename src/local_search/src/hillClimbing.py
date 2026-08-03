@@ -110,7 +110,6 @@ def stochasticHillClimbing(mode):
         improving = [n for n in neighbors if n[1] < currentCost]
         if not improving:
             break
-
         currentState, currentCost = random.choice(improving)
         displayDuringAlgorithm(currentCost, i)
         costHistory.append(currentCost)
