@@ -11,6 +11,6 @@ Install the required libraries using: <br>
 ## How to Run?
 Run the commands from the root directory of the project. <br>
 Local Search: <br>
-` python src/local_search/src/main.py `
+` python src/local_search/src/main.py ` <br>
 DTL, LR, SVM: <br>
 ` python src/dtl_lr_svm/src/main.py `
